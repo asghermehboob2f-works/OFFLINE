@@ -24,8 +24,12 @@ PRINT_W_PX = 2212  # 7.373 inches at 300 DPI (inside 0.625" gutter + 0.50" outer
 PRINT_H_PX = 3000  # 10.000 inches at 300 DPI (inside 0.50" top/bottom margins)
 
 
-def build_ink_lut(black_point: int = 80, white_point: int = 218) -> list[int]:
-    """Build a crisp grayscale lookup table lifting off-white noise to 255 and deepening ink to 0."""
+def build_ink_lut(
+    black_point: int = 18,
+    white_point: int = 205,
+    gamma: float = 0.52,
+) -> list[int]:
+    """Build a refined fine-line grayscale LUT that thins heavy strokes while keeping crisp ink."""
     lut: list[int] = []
     span = max(1, white_point - black_point)
     for v in range(256):
@@ -34,10 +38,8 @@ def build_ink_lut(black_point: int = 80, white_point: int = 218) -> list[int]:
         elif v >= white_point:
             lut.append(255)
         else:
-            # Slight S-curve inside ramp for sharp anti-aliased edges
             t = (v - black_point) / span
-            t_smooth = t * t * (3.0 - 2.0 * t)
-            lut.append(int(round(t_smooth * 255)))
+            lut.append(int(round((t ** gamma) * 255)))
     return lut
 
 
@@ -57,16 +59,15 @@ def target_dimensions(w: int, h: int) -> tuple[int, int]:
 
 
 def process_image(src: Path, dst: Path) -> tuple[tuple[int, int], tuple[int, int]]:
-    """Process one raw illustration into a crisp 300 DPI grayscale PNG."""
+    """Process one raw illustration into a crisp, fine-line 300 DPI grayscale PNG."""
     with Image.open(src) as im:
         gray = im.convert("L")
         orig_size = gray.size
-        # Apply initial noise/contrast cleanup before upscaling
-        cleaned = gray.point(INK_LUT)
         new_size = target_dimensions(*orig_size)
-        upscaled = cleaned.resize(new_size, Image.Resampling.LANCZOS)
-        sharpened = upscaled.filter(ImageFilter.UnsharpMask(radius=1.2, percent=140, threshold=4))
-        final = sharpened.point(build_ink_lut(black_point=90, white_point=224))
+        # Upscale raw grayscale first so anti-aliased edge falloff stays delicate and smooth
+        upscaled = gray.resize(new_size, Image.Resampling.LANCZOS)
+        thinned = upscaled.point(INK_LUT)
+        final = thinned.filter(ImageFilter.UnsharpMask(radius=0.8, percent=115, threshold=5))
         dst.parent.mkdir(parents=True, exist_ok=True)
         final.save(dst, format="PNG", dpi=(DPI, DPI), optimize=True)
         return orig_size, new_size
