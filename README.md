@@ -31,8 +31,12 @@ OFFLINE/
 - **Orientations:** `13` Portrait (`3:4`), `11` Landscape (`4:3`, rotated `90° CCW` on portrait sheet), `6` Square (`1:1`)
 
 ## Current Progress
-- **Completed & Approved (`16 / 30`):** `01–10` (Section 1 complete!), `11, 12, 13, 15, 16, 21` (all processed to 300 DPI fine-line PNGs; partial 16/30 preview PDFs built in `output/`)
-- **Pending Quota Reset (`14 / 30`):** `14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30` (prompts ready in `docs/remaining_prompts.md`)
+- **Completed & Approved (`23 / 30`):**
+  - **Section 1 — Easy (`01–10`):** `100% Complete`
+  - **Section 2 — Medium (`11–20`):** `100% Complete`
+  - **Section 3 — Hard (`21–23`):** `3 / 10 Complete`
+  - All 23 processed to 300 DPI fine-line PNGs; partial 23/30 preview PDFs built in `output/`
+- **Pending Quota Reset (`7 / 30`):** `24, 25, 26, 27, 28, 29, 30` (prompts ready in `docs/remaining_prompts.md`)
 
 ## Build Commands
 
