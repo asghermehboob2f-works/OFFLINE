@@ -5,12 +5,12 @@
 To prevent marker and pen bleed-through between illustrations while keeping the creative sequence clean and free of filler pages:
 
 - **Physical Trim Size:** US Letter — `8.50" × 11.00"` (Portrait, **No Bleed** interior)
-- **Target Final Page Count (Full 30 Illustrations):** **62 pages** (31 physical sheets)
+- **Final Page Count (Complete 30 Illustrations):** **62 pages** (31 physical sheets)
   - **Page 1 (Recto):** Index / Contents (`THE FIRST SPARK — EASY`, `BEYOND THE ORDINARY — MEDIUM`, `THE DEEP END — HARD`)
   - **Page 2 (Verso):** Blank reverse sheet (prevents show-through behind Index)
   - **Pages 3, 5, 7, ..., 61 (Odd Rectos):** Illustrations `01` through `30` (artwork only — zero titles, page numbers, logos, or watermarks)
   - **Pages 4, 6, 8, ..., 62 (Even Versos):** Blank reverse sheets behind each illustration
-- **Current Partial Preview Count:** **22 pages** (Index + 10 completed illustrations: `01–06, 10, 11, 13, 21`, each with blank reverse)
+- **Sequential Screen Review PDF:** `output/OFFLINE_Vol01_Interior_Sequential_31p.pdf` (`31` pages: Index + 30 consecutive artwork pages)
 
 ### 2. Margin & Resolution Verification (Amazon KDP Paperback)
 - **Interior PDF Page Size:** `8.500" × 11.000"` (`612 × 792 pt`, No Bleed)
@@ -34,13 +34,14 @@ To prevent marker and pen bleed-through between illustrations while keeping the 
 - **Platform Pre-Flight:** Always verify the final 62-page interior and final cover wrap inside the Amazon KDP Print Previewer (and/or IngramSpark template generator) before publishing, confirming PDF/X-1a or flattened PDF compliance and embedded fonts (`Futura Md BT` / `Futura Bk BT`).
 
 ### 4. Licensing, Copyright & AI-Generated Content Disclosure
-- **AI-Generated Content Disclosure (Mandatory on KDP):** All 10 completed illustrations (and the remaining 20 once generated) were created using an AI image generation model (`gemini-3.1-flash-image`) and post-processed programmatically. Under Amazon KDP's Content Guidelines, you **must disclose** these illustrations as **AI-generated images** in the Content Details questionnaire during title setup (disclosure is internal to KDP and does not appear on the store listing).
+- **AI-Generated Content Disclosure (Mandatory on KDP):** All 30 illustrations were created using an AI image generation model (`gemini-3.1-flash-image`) and post-processed programmatically to 300 DPI fine-line print files. Under Amazon KDP's Content Guidelines, you **must disclose** these illustrations as **AI-generated images** in the Content Details questionnaire during title setup (disclosure is internal to KDP and does not appear on the store listing).
 - **Human Authorship & Branding:** Creative direction, 30-concept worldbuilding, layout engineering, typographic design (`OFFLINE.` index & cover placeholders), and print assembly scripts are original works in this workspace; copyright registration rules for AI-generated visual elements vary by jurisdiction (e.g., U.S. Copyright Office generally limits copyright protection to human-authored selection/arrangement and original human-created elements rather than raw AI-generated image components).
 - **Font Licensing:** The Index and Cover Placeholder PDFs embed local Windows system fonts (`Futura Md BT`, `Futura Bk BT`). Confirm commercial font licensing or substitute open-license geometric sans fonts (e.g., *Jost*, *Montserrat*, or *Plus Jakarta Sans*) before commercial print distribution of the final cover/index.
 
-### 5. Resuming the Remaining 20 Illustrations
-Once the image-generation quota resets (reported ~4h56m from `2026-12-05T15:43 UTC`):
-1. Generate the remaining 20 raw images in batches of 3–4 (numbers `07, 08, 09, 12, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30`) per `docs/production_plan.md`.
-2. Process each into `illustrations_print/` using `python scripts/process_illustrations.py <raw> illustrations_print/<NN>_<TITLE>.png`.
-3. Inspect and score each in `docs/quality_control.md` (minimum `85/100`).
-4. Run `python scripts/build_book.py` — once all 30 PNGs exist in `illustrations_print/`, it will automatically generate the complete 62-page `output/OFFLINE_Vol01_Interior.pdf` and 31-page `output/OFFLINE_Vol01_Interior_Sequential_31p.pdf`.
+### 5. Print Deliverables Checklist
+- `output/OFFLINE_Vol01_Interior.pdf` — Complete 62-page single-sided print interior (`8.5" × 11.0"`)
+- `output/OFFLINE_Vol01_Interior_Sequential_31p.pdf` — 31-page sequential reference PDF
+- `output/OFFLINE_Vol01_Index.pdf` & `output/OFFLINE_Vol01_Index_300dpi.png` — Standalone index layout/artwork
+- `output/OFFLINE_Vol01_Cover_Placeholder.pdf` — Minimal Front & Back cover placeholders (`8.5" × 11.0"`)
+- `output/OFFLINE_Vol01_Cover_Wrap_Placeholder.pdf` — KDP full paperback wrap placeholder (`17.390" × 11.250"`)
+- `illustrations_print/01_*.png` through `30_*.png` — All 30 individual high-resolution 300 DPI files

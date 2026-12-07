@@ -1,6 +1,6 @@
-# OFFLINE. — Volume 01: Fine-Line Realistic Prompts for Final 7 Pages
+# OFFLINE. — Volume 01: Archival Fine-Line Realistic Prompt Specifications
 
-**Section 1 (The First Spark — Easy, 01–10)** and **Section 2 (Beyond the Ordinary — Medium, 11–20)** are **100% complete**! Only **7 Hard pages (`24–30`)** remain. Use these exact visual rules so all 30 pages share the refined architectural fine-liner aesthetic:
+> **STATUS: 30 / 30 ILLUSTRATIONS COMPLETE & APPROVED.** Retained as reference for Volume 01 fine-line prompt specifications.
 
 - **Line quality:** Refined thin black fine-liner ink (`#000000`) on clean pure white (`#FFFFFF`) background ONLY. Realistic architectural and botanical proportions; delicate, razor-clean contours (never thick/chunky outlines, never cartoonish).
 - **Strict exclusions:** ZERO colour, ZERO grey shading, ZERO gradients, ZERO halftones, ZERO large solid-black fills, ZERO text, ZERO numbers/Roman numerals, ZERO signatures, ZERO watermarks, ZERO book mockups.
